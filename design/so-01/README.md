@@ -20,14 +20,14 @@ and `lighting.json`. Change a measurement, re-run, and every render and the web 
   `Serene-Origins-Label-275x85mm (1).pdf` (2404 x 743 px, 222 ppi, extracted byte-for-byte with
   `pdfimages -j`; SHA-256 `cbc52b68…a07a3`). The PDF page is exactly this one image, so it is the
   highest-fidelity source available. The previous `label.png` was a re-rasterisation and is replaced.
-- **The PDF matches the manufactured label.** Checked against `Serene Origins Jar.mp4`: same panel
+- **The PDF is the confirmed finished label** (owner confirmation, 8 Dec 2026, from the finished jar shown in the video and photos). Checked against `Serene Origins Jar.mp4`: same panel
   order (botanical, logo, botanical, ingredients, botanical), same type, same amounts, and the plain
   black end margins of the PDF are the blank zones either side of the seam on the jar. The physical
   label also has rounded die-cut corners (modelled as an alpha mask; artwork pixels unchanged).
 - **Not in the PDF**: the batch number and best-before date are printed on the jar after labelling
   (visible under the ingredients panel in the video). They are deliberately left off the model.
 - **Dimensions**: see `measurements.json`. Each value is marked `artwork`, `derived`, `estimated` or
-  `measured`. Today nothing is `measured`. The body diameter (90.7 mm) is derived from the label length
+  `measured`. Today nothing is `measured` and no measurements are expected soon; the estimated values are the working geometry. Visual approval of the jar is not dimensional verification. The body diameter (90.7 mm) is derived from the label length
   plus a 10 mm seam gap estimated from the video, so it is a working value only.
 
 ## Ingredient amounts (from the label artwork, per serving)
