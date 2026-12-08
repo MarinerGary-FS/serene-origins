@@ -1,0 +1,78 @@
+{
+  "_readme": "All lengths in millimetres. Every value carries a status: measured (from the physical jar with calipers), artwork (from the supplied label PDF), derived (calculated from other values) or estimated (read from the reference video, not measured). Replace estimated values with measured ones and re-run build.py. Nothing here was taken from a supplier drawing; none was supplied.",
+  "label_width": {
+    "value": 275.0,
+    "status": "artwork",
+    "source": "Serene-Origins-Label-275x85mm (1).pdf page size 779.53 x 240.95 pt"
+  },
+  "label_height": {
+    "value": 85.0,
+    "status": "artwork",
+    "source": "same PDF"
+  },
+  "label_seam_gap": {
+    "value": 10.0,
+    "status": "estimated",
+    "source": "Serene Origins Jar.mp4 around 10-11 s: bare jar visible between the two label ends. Negative means overlap."
+  },
+  "label_corner_radius": {
+    "value": 3.0,
+    "status": "estimated",
+    "source": "video 10-11 s: die-cut label ends have rounded corners"
+  },
+  "label_bottom_offset": {
+    "value": 7.5,
+    "status": "estimated",
+    "source": "video front frames: distance from jar base to bottom label edge"
+  },
+  "body_diameter": {
+    "value": null,
+    "status": "derived",
+    "source": "(label_width + label_seam_gap) / pi when not measured. Set a number here once measured."
+  },
+  "body_height": {
+    "value": 100.0,
+    "status": "estimated",
+    "source": "video front frames (0-1 s): label top gold line sits ~7 mm below the shoulder; base to shoulder scaled from the 85 mm label"
+  },
+  "shoulder_drop": {
+    "value": 6.5,
+    "status": "estimated",
+    "source": "video: shoulder is flat and short"
+  },
+  "neck_height": {
+    "value": 7.0,
+    "status": "estimated",
+    "source": "hidden under cap in the video; only affects the cap-off view"
+  },
+  "neck_diameter": {
+    "value": 76.0,
+    "status": "estimated",
+    "source": "hidden under cap in the video"
+  },
+  "cap_diameter": {
+    "value": null,
+    "status": "derived",
+    "source": "0.988 x body_diameter when not measured (video: cap barely narrower than body)"
+  },
+  "cap_height": {
+    "value": 25.5,
+    "status": "estimated",
+    "source": "video: ribbed cap is roughly 0.29 of label height above the shoulder"
+  },
+  "cap_rib_count": {
+    "value": 112,
+    "status": "estimated",
+    "source": "fine vertical ribbing in video; count not verified"
+  },
+  "cap_rib_depth": {
+    "value": 0.45,
+    "status": "estimated",
+    "source": "video"
+  },
+  "base_radius": {
+    "value": 4.0,
+    "status": "estimated",
+    "source": "video: softly rounded heel"
+  }
+}

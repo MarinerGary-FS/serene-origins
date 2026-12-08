@@ -1,0 +1,215 @@
+{
+  "_readme": "Reusable lighting rigs for render.py. Positions in metres relative to the jar base centre, camera on -Y. Each light is an area light aimed at the jar's label centre. 'world' is a uniform ambient colour and strength. Backdrops are composited behind the transparent render, so every still also exists as a transparent PNG.",
+  "studio-soft": {
+    "description": "Neutral soft studio that reproduces the reference video: two tall narrow strips give the vertical label highlights, a broad top light keeps the cap ribbing readable.",
+    "world": {
+      "color": [
+        0.62,
+        0.63,
+        0.62
+      ],
+      "strength": 0.35
+    },
+    "lights": [
+      {
+        "name": "Key strip",
+        "location": [
+          -0.3,
+          -0.42,
+          0.16
+        ],
+        "size": [
+          0.025,
+          0.6
+        ],
+        "power": 1.6,
+        "color": [
+          1.0,
+          0.98,
+          0.95
+        ]
+      },
+      {
+        "name": "Fill strip",
+        "location": [
+          0.36,
+          -0.36,
+          0.12
+        ],
+        "size": [
+          0.08,
+          0.55
+        ],
+        "power": 0.73,
+        "color": [
+          0.95,
+          0.97,
+          1.0
+        ]
+      },
+      {
+        "name": "Top",
+        "location": [
+          0.0,
+          -0.1,
+          0.55
+        ],
+        "size": [
+          0.4,
+          0.4
+        ],
+        "power": 1.33,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "Rim",
+        "location": [
+          0.1,
+          0.45,
+          0.25
+        ],
+        "size": [
+          0.3,
+          0.5
+        ],
+        "power": 1.17,
+        "color": [
+          1.0,
+          0.95,
+          0.88
+        ]
+      }
+    ],
+    "backdrop": {
+      "top": [
+        236,
+        233,
+        226
+      ],
+      "bottom": [
+        214,
+        210,
+        201
+      ]
+    }
+  },
+  "brand-forest": {
+    "description": "Campaign look from the commercial brief: forest green ground, warm gold rim, softer key.",
+    "world": {
+      "color": [
+        0.1,
+        0.16,
+        0.12
+      ],
+      "strength": 0.5
+    },
+    "lights": [
+      {
+        "name": "Key strip",
+        "location": [
+          -0.32,
+          -0.4,
+          0.18
+        ],
+        "size": [
+          0.06,
+          0.55
+        ],
+        "power": 1.5,
+        "color": [
+          1.0,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "name": "Fill strip",
+        "location": [
+          0.36,
+          -0.36,
+          0.12
+        ],
+        "size": [
+          0.1,
+          0.55
+        ],
+        "power": 0.4,
+        "color": [
+          0.9,
+          1.0,
+          0.94
+        ]
+      },
+      {
+        "name": "Top",
+        "location": [
+          0.0,
+          -0.1,
+          0.55
+        ],
+        "size": [
+          0.4,
+          0.4
+        ],
+        "power": 0.83,
+        "color": [
+          1.0,
+          0.98,
+          0.94
+        ]
+      },
+      {
+        "name": "Gold rim L",
+        "location": [
+          -0.3,
+          0.35,
+          0.2
+        ],
+        "size": [
+          0.1,
+          0.5
+        ],
+        "power": 1.5,
+        "color": [
+          1.0,
+          0.78,
+          0.45
+        ]
+      },
+      {
+        "name": "Gold rim R",
+        "location": [
+          0.3,
+          0.35,
+          0.2
+        ],
+        "size": [
+          0.1,
+          0.5
+        ],
+        "power": 1.5,
+        "color": [
+          1.0,
+          0.78,
+          0.45
+        ]
+      }
+    ],
+    "backdrop": {
+      "top": [
+        32,
+        52,
+        41
+      ],
+      "bottom": [
+        14,
+        24,
+        19
+      ]
+    }
+  }
+}
