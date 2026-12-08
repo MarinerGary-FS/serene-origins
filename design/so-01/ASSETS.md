@@ -12,14 +12,18 @@ Original uploads are held on external storage outside the deployment directory. 
 | `public/ingredient-preview/assets/official-logo.svg` | 142,932 | `a8ac192b264d0714de8846d88442f4652b070bc802469be2df791a6f25c01651` | Production logo. Byte-for-byte match with public asset. |
 | `public/ingredient-preview/assets/botanicals.webp` | 228,816 | `0a12b51eaa2480a559cd836ec84f780765ebb16c54a364249d8fd0edf3de0583` | Existing production botanical group used in chapter two. |
 | `public/ingredient-preview/assets/nutrients.webp` | 98,710 | `2a5c92fcc4ad922337d80d1c2eae0fc5b5bb49a906d129fe99f1c6d88a65b463` | Existing production nutrient group used in chapter two. |
-| `design/so-01/label.png` | 1,507,681 | `78c5cc2c240bf3ec1433b2c280bef1732fc627431f053e4fe607bd07a8338bea` | Direct RGB raster from the uploaded PDF using PyMuPDF at 2.5×. Packed into Blender. |
+| `design/so-01/source/label-print-275x85.jpg` | 1,146,954 | `cbc52b6873b43f983ac65032cf8c7700c1f540c4dc677b3b66aeff200c0a07a3` | The PDF's embedded image, extracted unchanged with `pdfimages -j` (2404 × 743 px, 222 ppi). Replaces the earlier re-rasterised `label.png`. Packed into the Blend. |
 | `public/ingredient-preview/preview/product-experience/jar.glb` | 1,796,816 | `a4eb1ea8c029eef8a768c5cfe413145f25cdfe2951e46554c852a47a7c01a696` | Generated from the editable Blender geometry and PDF texture. |
 | `public/ingredient-preview/preview/product-experience/poster.webp` | 34,652 | `d44515a66a9fe89ce94c8a5d668a6d7098f19195b5af0a6f5fe3bfd8acedb3a1` | Generated from the Blender front still. |
 
 | `/Volumes/Garys External/Development/serene-origins/so-01-references/Serene-Origins-Approval-v4.jpg` | 521,240 | `af9962c6f3608bdfbadc98b8b067e85a31974f1084518c2ae10537ae7bccc921` | Materialized from the authenticated Library preview. Packaging concept. |
 | `/Volumes/Garys External/Development/serene-origins/so-01-references/Serene_Origins_90_Second_Commercial_Production_Brief.pdf` | 414,009 | `85596dfc8faefa4834176b020d2c823ee872cd9157c60fa41376fe04cbf5a4f9` | Uploaded in Compare Video Plans. Campaign line and production visual direction. |
 
-## Pending owner review
+## v2 rebuild (Dec 2026)
+
+The jar is now driven by `measurements.json`; see `README.md` for the pipeline and the source of every value. The section below is the original Codex note, kept for history.
+
+## Pending owner review (v1)
 
 - The original physical video governs relative dimensions, straight sidewall, seam gap, black cap ribbing and moving highlights. The printed artwork width and height alone do not establish the jar diameter, the wrap gap or overall dimensions. The editable profile uses approximate proportions derived from the footage.
 - The recovered uploaded label PDF includes the front art and ingredient panel. No production lot or expiry value appears in the model. The physical video shows marking beneath the panel. Final print-master status, exact rib count, dimensions and production ink placement remain unconfirmed.

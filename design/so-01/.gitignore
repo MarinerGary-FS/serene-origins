@@ -1,0 +1,7 @@
+build/
+exports/4k/
+exports/turntable/
+renders/**/[0-9][0-9][0-9][0-9].png
+__pycache__/
+design/so-01/renders/**/*.png
+*.blend1
