@@ -6,7 +6,7 @@
   --nutmeg: #774e36;
   --gold: #dfbf87;
   --stage: #18271e;
-  font-family: system-ui, sans-serif;
+  font-family: "DM Sans", system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
@@ -52,8 +52,8 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 .hero { min-height: calc(100svh - 78px); }
 .hero, .closing { background: #f2efe5; }
 .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .69rem; font-weight: 650; color: var(--nutmeg); }
-h1, h2, .campaign { font-family: Georgia, serif; font-weight: 400; }
-h1, h2 { margin: .4rem 0 .8rem; line-height: .98; letter-spacing: -.05em; }
+h1, h2, .campaign { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+h1, h2 { margin: .4rem 0 .8rem; line-height: .98; letter-spacing: -.035em; }
 h1 { font-size: clamp(3rem, 7.2vw, 8rem); }
 h2 { font-size: clamp(2.35rem, 5vw, 5.5rem); }
 h1 em { color: var(--nutmeg); }

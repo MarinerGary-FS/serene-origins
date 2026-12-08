@@ -79,7 +79,7 @@ lathe("Cap", [
     (.988, .45), (.981, .51), (.95, .55), (.88, .57), (.001, .57)
 ], lid, cap, 448, .021)
 # The print face is approximately 26% across the source. The video shows a narrow seam gap.
-arc = math.tau - .035
+arc = math.tau - .20
 lathe("Printed label", [(1.002, .18), (1.002, 2.26)], wrap, jar,
       start=-arc * .30, arc=arc)
 
@@ -102,7 +102,7 @@ def softbox(name, location, power, size, height):
     aim(obj, (0, 0, 1.45))
 
 
-softbox("Key strip", (-4, -4, 4), 430, 1.2, 5.5)
+softbox("Key strip", (-2, -5, 4), 420, .74, 5.5)
 softbox("Fill", (4, -3, 3), 155, 3, 5)
 softbox("Rim", (1, 2, 5), 340, 2, 4)
 bpy.ops.object.camera_add(location=(0, -8.8, 3.05))
