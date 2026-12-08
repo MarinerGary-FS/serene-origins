@@ -3,4 +3,5 @@
 set -e
 cd "$(dirname "$0")"
 npx --yes @gltf-transform/cli@4 optimize exports/jar-master.glb exports/jar-web.glb \
-  --compress meshopt --texture-compress webp --texture-size 2048
+  --compress meshopt --texture-compress webp --texture-size 2048 \
+  --flatten false --join false --instance false --palette false

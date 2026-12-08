@@ -39,12 +39,16 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 .poster[hidden], canvas[hidden], .controls[hidden] { display: none; }
 .ingredient-art { position: absolute; inset: 0; pointer-events: none; }
 .ingredient-art img {
-  position: absolute; top: 38%; width: clamp(70px, 19%, 168px); height: auto; aspect-ratio: 1;
-  border-radius: 50%; object-fit: cover; opacity: 0;
-  transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--scale, 1));
+  position: absolute; left: calc(var(--x, 50) * 1%); top: calc(var(--y, 40) * 1%);
+  width: clamp(52px, 15%, 128px); height: auto; aspect-ratio: 1; opacity: 0;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35));
 }
-.ingredient-art img:first-child { left: 8%; }
-.ingredient-art img:last-child { right: 8%; }
+.ingredient-caption {
+  position: absolute; left: 0; right: 0; bottom: 4.2rem; margin: 0 auto; text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.1rem, 2vw, 1.6rem);
+  color: #f3e6c8; opacity: 0; max-width: none;
+}
 .controls { z-index: 1; align-self: end; display: flex; gap: .4rem; margin-bottom: .8rem; }
 .load-model, .controls button { min-height: 44px; min-width: 44px; color: #fbefda; background: #17261e; border: 1px solid #a6a28b; border-radius: 2rem; padding: .45rem .8rem; cursor: pointer; }
 .load-model { z-index: 1; align-self: end; margin-bottom: .8rem; }
@@ -65,7 +69,15 @@ p, .formula { max-width: 36ch; line-height: 1.6; }
 .action, .text-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-top: .65rem; }
 .action { background: var(--ink); color: #fff8e9; padding: .65rem 1.2rem; text-decoration: none; }
 .action:hover { background: #3d523f; }
-.formula { padding-left: 1.2rem; }
+.formula { list-style: none; padding: 0; margin: .4rem 0 0; width: min(100%, 26rem); max-width: none; }
+.formula li { display: flex; justify-content: space-between; gap: 1rem; padding: .42rem 0; border-bottom: 1px solid var(--line); }
+.formula li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { font-size: .8rem; color: var(--muted); max-width: 44ch; }
+.buy-preview { border: 1px solid var(--line); background: var(--paper); padding: 1.1rem 1.3rem 1.3rem; width: min(100%, 28rem); }
+.buy-preview p { margin: .35rem 0; }
+.preview-flag { font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: var(--nutmeg); }
+.price strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; }
+.price span { font-size: .82rem; color: var(--muted); margin-left: .4rem; }
 footer { padding-top: 1rem; padding-bottom: 1rem; }
 @media (max-width: 767px) {
   .experience { display: block; }
@@ -74,6 +86,7 @@ footer { padding-top: 1rem; padding-bottom: 1rem; }
   .chapter { min-height: 62svh; padding: 2rem clamp(1rem, 6vw, 3rem); scroll-margin-top: 44svh; }
   .hero { min-height: 0; }
   .controls { margin-bottom: .3rem; }
+  .ingredient-caption { bottom: 3.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage { position: relative; height: min(75svh, 640px); }

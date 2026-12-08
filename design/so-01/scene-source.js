@@ -1,8 +1,12 @@
 import {
-  ACESFilmicToneMapping, Color, Mesh, MeshBasicMaterial, OrthographicCamera,
+  ACESFilmicToneMapping, Box3, Color, Mesh, MeshBasicMaterial, OrthographicCamera,
   PlaneGeometry, PMREMGenerator, Scene, WebGLRenderer,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+// v2 model is authored in metres (design/so-01/measurements.json). The scene works in
+// body-radius units so camera and scroll choreography stay independent of the final size.
 
 function studio(renderer) {
   const room = new Scene();
@@ -54,16 +58,22 @@ export async function createScene(canvas) {
     environment = studio(renderer);
     scene.environment = environment.texture;
     scene.environmentIntensity = 1.05;
-    const gltf = await new GLTFLoader().loadAsync(new URL('./jar.glb', import.meta.url).href);
+    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+      .loadAsync(new URL('./jar.glb', import.meta.url).href);
     model = gltf.scene;
+    model.updateMatrixWorld(true);
+    // Body radius in metres, read from the whole model (meshopt stores geometry quantised).
+    const radius = new Box3().setFromObject(model, true).max.x;
+    const unit = 1 / radius;
+    model.scale.setScalar(unit);
     const jar = model.getObjectByName('Jar pivot') ?? model.getObjectByName('Jar_pivot');
     const cap = model.getObjectByName('Cap pivot') ?? model.getObjectByName('Cap_pivot');
     if (!jar || !cap) throw new Error('Jar or cap pivot missing from the source model');
     const capRest = cap.position.y;
     scene.add(model);
     const camera = new OrthographicCamera(-2, 2, 2, -2, .1, 30);
-    camera.position.set(0, 3.26, 8.8);
-    camera.lookAt(0, 1.86, 0);
+    camera.position.set(0, 2.95, 8.8);
+    camera.lookAt(0, 1.58, 0);
     let width = 0;
     let height = 0;
 
@@ -86,8 +96,8 @@ export async function createScene(canvas) {
           renderer.setSize(width, height, false);
         }
         jar.rotation.y = angle;
-        cap.position.y = capRest + lift;
-        cap.position.x = lift * .30;
+        cap.position.y = capRest + lift / unit;
+        cap.position.x = lift * .30 / unit;
         cap.rotation.z = lift * -.19;
         renderer.render(scene, camera);
       },

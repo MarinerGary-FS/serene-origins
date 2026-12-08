@@ -6,6 +6,7 @@ const touch = matchMedia('(pointer: coarse)');
 const controls = stage.querySelector('.controls');
 const chapters = [...document.querySelectorAll('.chapter')];
 const art = [...stage.querySelectorAll('.ingredient-art img')];
+const caption = stage.querySelector('.ingredient-caption');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const connection = navigator.connection;
 let visible = false;
@@ -34,6 +35,7 @@ function fallback() {
   controls.hidden = true;
   loadButton.hidden = !canAnimate();
   art.forEach(image => { image.style.opacity = 0; });
+  if (caption) caption.style.opacity = 0;
   stage.dataset.view = 'poster';
 }
 
@@ -60,13 +62,28 @@ function draw() {
   const angle = -2.95 * rotate - 1.28 * open - .75 * converge - .92 * close + manual;
   const lift = .80 * open * (1 - close);
   scene.draw(angle, lift);
+  // Ingredients arrive one at a time on an arc around the jar, then gather into it.
+  const count = art.length;
+  let current = -1;
   art.forEach((image, index) => {
-    if (open > .03 && !image.hasAttribute('src')) image.src = image.dataset.src;
-    image.style.opacity = String(smooth(open * 1.3) * (1 - converge));
-    image.style.setProperty('--dx', (index === 0 ? 100 : -100) * converge + '%');
-    image.style.setProperty('--dy', 62 * converge + '%');
-    image.style.setProperty('--scale', String(1 - .75 * converge));
+    const arrive = smooth((open * 1.15 - index / count) * count * .9);
+    if (arrive > .01 && !image.hasAttribute('src')) image.src = image.dataset.src;
+    if (arrive > .5) current = index;
+    // four on the left, three on the right, clear of the jar and the lifted cap
+    const left = index % 2 === 0;
+    const slot = Math.floor(index / 2);
+    const homeX = left ? (compact ? 11 : 13) : (compact ? 89 : 87);
+    const homeY = left ? 22 + slot * 18 : 31 + slot * 18;
+    const gather = smooth(converge * 1.1 - index * .02);
+    image.style.setProperty('--x', String(homeX + (50 - homeX) * gather));
+    image.style.setProperty('--y', String(homeY + (20 - homeY) * gather));
+    image.style.setProperty('--scale', String((.7 + .3 * arrive) * (1 - .8 * gather)));
+    image.style.opacity = String(arrive * (1 - smooth(gather * 1.4 - .3)));
   });
+  if (caption) {
+    caption.textContent = current >= 0 && converge < .15 ? art[current].dataset.name : '';
+    caption.style.opacity = String(current >= 0 ? 1 - smooth(converge * 6) : 0);
+  }
 }
 
 function schedule() {
