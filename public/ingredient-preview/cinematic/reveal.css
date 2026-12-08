@@ -77,9 +77,10 @@
   .rv-ring { width: 96px; margin-left: -48px; }
   .rv-ring .orb-image { width: 62px; height: 62px; }
   .rv-ring p { font-size: 10.5px; margin-top: 6px; }
-  .rv-ring span { display: none; }
+  .rv-ring span { font-size: 10px; }
 }
 @media (max-width: 850px) and (max-height: 600px) { .rv-outro .text-link { display: none; } }
+@media (max-width: 850px) and (max-height: 760px) { .rv-ring span { display: none; } }
 @media (max-width: 850px) and (max-height: 700px) {
   .rv-detail .detail-note { display: none; }
   .rv-veil { height: 62%; }
@@ -100,3 +101,6 @@
 /* Live 3D fallback when the film frames can't load. */
 .rv-stage.live .rv-live { inset: auto; left: 6%; top: 14%; width: 46%; height: 72%; }
 @media (max-width: 850px), (max-aspect-ratio: 9/10) { .rv-stage.live .rv-live { left: 10%; width: 80%; top: 9%; height: 44%; } }
+/* Anchor for 'View the formula': lands on the finale with all seven and their amounts. */
+.rv-anchor { position: absolute; left: 0; top: calc(100% - 100vh); height: 1px; width: 1px; }
+.reveal.static .rv-anchor { top: 0; }

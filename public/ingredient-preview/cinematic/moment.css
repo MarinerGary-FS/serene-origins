@@ -14,3 +14,13 @@
   .product-moment .moment-photo { border-radius: 130px 130px 2px 2px; }
   .product-moment .moment-photo img { height: 320px; }
 }
+/* First screen: say plainly what Serene Origins is. */
+.intro-facts { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--ink); }
+.intro-facts li { display: flex; align-items: center; gap: 8px; }
+.intro-facts li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #647a54; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px; }
+.intro-actions .availability { margin: 0; }
+.intro-actions .text-link { margin-top: 0; }
+.intro h1 { font-size: clamp(48px, 4.9vw, 80px); }
+.value-note { max-width: 760px; margin-top: 48px; color: #485a46; }
+@media (max-width: 850px) { .intro h1 { font-size: 42px; } .intro-body { font-size: 16px; } }
