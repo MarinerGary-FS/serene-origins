@@ -222,13 +222,14 @@ function draw() {
   // Wide finish: all seven gathered around the jar.
   const fin = mode === 'static' ? 0 : smooth(.89, .97, t);
   const left = 4; const cx = a.l.x; const cy = (a.m.y + a.b.y) / 2 + (mobile ? 0 : 10);
-  const span = Math.min((a.b.y - a.m.y) * (mobile ? 2.6 : 1.7), H * (mobile ? .62 : .6));
+  const short = mobile && H < 720;
+  const span = short ? H * .6 : Math.min((a.b.y - a.m.y) * (mobile ? 2.6 : 1.7), H * (mobile ? .62 : .6));
   const gap = a.w * .5 + (mobile ? 44 : 120); const bow = mobile ? 8 : 54;
   ring.forEach((r, i) => {
     const side = i < left ? -1 : 1; const n = side < 0 ? left : N - left; const j = side < 0 ? i : i - left;
     const v = (j + .5) / n - .5;
     const x = cx + side * (gap + bow * (1 - (2 * v) ** 2) + (j % 2 && !mobile ? 64 : 0));
-    const y = Math.min(cy + v * span, H - (mobile ? 150 : 170));
+    const y = Math.min(cy + v * span + (short ? 18 : 0), H - (mobile ? 150 : 170));
     const k = smooth(i * .06, i * .06 + .5, fin);
     r.style.opacity = String(k);
     place(r, lerp(a.m.x, x, k), lerp(a.m.y, y, k) - (mobile ? 35 : 56), `scale(${lerp(.3, 1, k).toFixed(3)})`);
