@@ -21,7 +21,7 @@ Original uploads are held on external storage outside the deployment directory. 
 
 ## v2 rebuild (Dec 2026)
 
-The jar is now driven by `measurements.json`; see `README.md` for the pipeline and the source of every value. The section below is the original Codex note, kept for history.
+Dimensions are derived from the confirmed 275 × 85 mm label and proportions read from the jar video, not measured: body diameter = (275 mm + ~10 mm seam gap) / π ≈ 90.7 mm, and the 85 mm label height scales the body and cap. The jar is driven by `measurements.json`; see `README.md` for the pipeline and the source of every value. The section below is the original Codex note, kept for history.
 
 ## Pending owner review (v1)
 
