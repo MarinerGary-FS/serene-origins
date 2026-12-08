@@ -16,11 +16,14 @@ Original uploads are held on external storage outside the deployment directory. 
 | `public/ingredient-preview/preview/product-experience/jar.glb` | 1,796,816 | `a4eb1ea8c029eef8a768c5cfe413145f25cdfe2951e46554c852a47a7c01a696` | Generated from the editable Blender geometry and PDF texture. |
 | `public/ingredient-preview/preview/product-experience/poster.webp` | 34,652 | `d44515a66a9fe89ce94c8a5d668a6d7098f19195b5af0a6f5fe3bfd8acedb3a1` | Generated from the Blender front still. |
 
+| `/Volumes/Garys External/Development/serene-origins/so-01-references/Serene-Origins-Approval-v4.jpg` | 521,240 | `af9962c6f3608bdfbadc98b8b067e85a31974f1084518c2ae10537ae7bccc921` | Materialized from the authenticated Library preview. Packaging concept. |
+| `/Volumes/Garys External/Development/serene-origins/so-01-references/Serene_Origins_90_Second_Commercial_Production_Brief.pdf` | 414,009 | `85596dfc8faefa4834176b020d2c823ee872cd9157c60fa41376fe04cbf5a4f9` | Uploaded in Compare Video Plans. Campaign line and production visual direction. |
+
 ## Pending owner review
 
 - The original physical video governs relative dimensions, straight sidewall, seam gap, black cap ribbing and moving highlights. The printed artwork width and height alone do not establish the jar diameter, the wrap gap or overall dimensions. The editable profile uses approximate proportions derived from the footage.
 - The recovered uploaded label PDF includes the front art and ingredient panel. No production lot or expiry value appears in the model. The physical video shows marking beneath the panel. Final print-master status, exact rib count, dimensions and production ink placement remain unconfirmed.
-- The exact Library originals for approval-v4 JPG, generated 275 × 85 label JPG, transparent cutout, botanical trio PNG, four nutrient studies PNG, botanical supplement jar PNG, matte black ingredient panel PNG and 90-second commercial production brief were not recovered. The second PDF was linked in chat history but its generated sandbox file was not materialized. No supplier dimension drawing or preexisting editable model was located. Existing production botanical and nutrient derivatives were used in the preview.
+- The exact Library originals for generated 275 × 85 label JPG, transparent cutout, botanical trio PNG, four nutrient studies PNG, botanical supplement jar PNG, and matte black ingredient panel PNG were not recovered. The second PDF was linked in chat history but its generated sandbox file was not materialized. No supplier dimension drawing or preexisting editable model was located. Existing production botanical and nutrient derivatives were used in the preview.
 
 ## Build and rollback
 
