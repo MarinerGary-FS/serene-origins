@@ -3,5 +3,11 @@
   "framework": null,
   "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": "public/ingredient-preview"
+  "outputDirectory": "public/ingredient-preview",
+  "rewrites": [
+    {
+      "source": "/preview/product-experience",
+      "destination": "/preview/product-experience/index.html"
+    }
+  ]
 }
