@@ -7,6 +7,7 @@
 <meta name="description" content="Explore the Serene Origins botanical and nutrient blend, from the jar to the ingredients inside.">
 <title>From Origins to Ritual — Serene Origins</title>
 <link rel="icon" href="/assets/official-logo.svg" type="image/svg+xml">
+<link rel="preload" href="/preview/product-experience/poster.webp" as="image">
 <link rel="stylesheet" href="/preview/product-experience/ritual.css">
 <script type="module" src="/preview/product-experience/ritual.js"></script>
 </head>
@@ -22,10 +23,11 @@
       <img class="poster" src="/preview/product-experience/poster.webp" alt="Front of the black Serene Origins jar with glossy botanical label" width="595" height="680" fetchpriority="high">
       <canvas hidden aria-hidden="true"></canvas>
       <div class="ingredient-art" aria-hidden="true">
-        <img src="/assets/botanicals.webp" width="180" height="180" alt="" loading="lazy">
-        <img src="/assets/nutrients.webp" width="180" height="180" alt="" loading="lazy">
+        <img data-src="/assets/botanicals.webp" width="180" height="180" alt="" loading="lazy">
+        <img data-src="/assets/nutrients.webp" width="180" height="180" alt="" loading="lazy">
       </div>
     </div>
+    <button class="load-model" type="button" hidden>View jar in 3D</button>
     <div class="controls" hidden>
       <button type="button" data-turn="-1" aria-label="Rotate jar left">←</button>
       <button type="button" data-turn="0">Reset view</button>

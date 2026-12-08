@@ -24,6 +24,6 @@ Original uploads are held on external storage outside the deployment directory. 
 
 ## Build and rollback
 
-- Run Blender 5 in background with `--python design/so-01/build.py` to regenerate the GLB and stills from the packed source inputs. The editable Blend has a 72-frame turntable timeline. It can be rendered at any output size.
+- Run Blender 4.5 in background with `--python design/so-01/build.py` to regenerate the GLB and stills from the packed source inputs. The editable Blend has a 72-frame turntable timeline. It can be rendered at any output size.
 - Bundle `design/so-01/scene-source.js` with pinned Three.js 0.180.0 and esbuild 0.25.12 using `esbuild --bundle --minify --format=esm --legal-comments=eof`. Output to the preview directory as `scene.js`.
 - The branch adds an isolated static route and one Vercel rewrite. To remove the prototype, revert the branch commit or remove the preview deployment. The production alias needs no rollback.

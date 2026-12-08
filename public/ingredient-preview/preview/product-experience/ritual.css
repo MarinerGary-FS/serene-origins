@@ -43,7 +43,8 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 .ingredient-art img:first-child { left: 8%; }
 .ingredient-art img:last-child { right: 8%; }
 .controls { z-index: 1; align-self: end; display: flex; gap: .4rem; margin-bottom: .8rem; }
-.controls button { min-height: 44px; min-width: 44px; color: #fbefda; background: #17261e; border: 1px solid #a6a28b; border-radius: 2rem; padding: .45rem .8rem; cursor: pointer; }
+.load-model, .controls button { min-height: 44px; min-width: 44px; color: #fbefda; background: #17261e; border: 1px solid #a6a28b; border-radius: 2rem; padding: .45rem .8rem; cursor: pointer; }
+.load-model { z-index: 1; align-self: end; margin-bottom: .8rem; }
 .chapter {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   min-height: 78svh; padding: 4rem clamp(1.4rem, 6vw, 7rem); border-bottom: 1px solid var(--line);
