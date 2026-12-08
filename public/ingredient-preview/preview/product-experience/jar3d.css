@@ -29,10 +29,3 @@
   .product-moment .moment-photo img { height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) { .pour, .grain { display: none; } }
-/* Mobile: make the ingredient section scroll-driven when the phone is tall enough to hold it. */
-@media (max-width: 850px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  .journey { height: 2600px; }
-  .stage { position: sticky; top: 0; height: 100svh; padding-top: 22px; gap: 16px; }
-  .stage h2 { font-size: 34px; }
-  .scene { height: 235px; }
-}
