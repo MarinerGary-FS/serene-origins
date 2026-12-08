@@ -76,7 +76,7 @@ function goTo(i) {
 /* ---------- frames ---------- */
 function portrait() { return innerWidth <= 850 || innerWidth / innerHeight < 0.9; }
 async function loadSet(name) {
-  const base = `/preview/product-experience/reveal/${name}/`;
+  const base = new URL(`./reveal/${name}/`, import.meta.url).href;
   const meta = await fetch(base + 'track.json').then(r => { if (!r.ok) throw new Error('track'); return r.json(); });
   const s = { name, track: meta.track, size: meta.size, frames: new Array(meta.frames), ready: new Array(meta.frames).fill(false), failed: 0 };
   set = s;
@@ -253,10 +253,3 @@ if (section && stage) {
   reduced.addEventListener('change', () => { if (reduced.matches) goStatic(); else { mode = scene ? 'live' : 'film'; section.classList.remove('static'); schedule(); } });
   schedule();
 }
-
-// Physical product test checkout stays switched off unless a Stripe TEST link is configured.
-import('./checkout-config.js').then(({ checkout }) => {
-  if (!/^https:\/\/buy\.stripe\.com\/test_/.test(checkout.paymentLink)) return;
-  const a = document.createElement('a'); a.className = 'availability'; a.href = checkout.paymentLink; a.textContent = 'Try the test checkout';
-  document.querySelector('.moment-copy .availability')?.after(a);
-}).catch(() => {});
