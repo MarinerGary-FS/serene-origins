@@ -163,3 +163,15 @@ reducedMotion.addEventListener('change', () => {
 });
 addEventListener('pagehide', fallback);
 addEventListener('pageshow', activate);
+
+// Test-mode Stripe checkout for the physical product only. Never shown for a live link.
+import('./checkout-config.js').then(({ checkout }) => {
+  const link = checkout.paymentLink;
+  if (!/^https:\/\/buy\.stripe\.com\/test_/.test(link)) return;
+  const button = document.querySelector('.test-checkout');
+  button.href = link;
+  button.hidden = false;
+  document.querySelector('.order-preview')?.classList.add('secondary');
+  const flag = document.querySelector('.preview-flag');
+  if (flag) flag.textContent = 'Preview only. Checkout runs in Stripe test mode: use a test card, no money moves and nothing ships.';
+}).catch(() => {});

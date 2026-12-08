@@ -92,3 +92,5 @@ footer { padding-top: 1rem; padding-bottom: 1rem; }
   .stage { position: relative; height: min(75svh, 640px); }
   .chapter { min-height: 0; }
 }
+.action[hidden] { display: none; }
+.action.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: .4rem; }
