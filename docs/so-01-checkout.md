@@ -29,7 +29,7 @@ product preview, never on `community.html`.
 ## Steps for Leo (test mode only)
 
 1. In the Stripe Dashboard, switch on **Test mode**.
-2. Product catalogue → add **Serene Origins Botanical + Nutrient Blend**, one-off price **$39.99 USD** (provisional).
+2. Product catalogue → add **Serene Origins Botanical + Nutrient Blend**, one-off price **$49.99 USD**, with shipping charged on top through the shipping rate below.
 3. Payment Links → New → that product. Set quantity adjustable (1–6), shipping address collection, a test shipping rate,
    and automatic tax if Stripe Tax is set up.
 4. After payment → **Don't show confirmation page → redirect** to
