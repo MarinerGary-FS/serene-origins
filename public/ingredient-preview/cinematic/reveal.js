@@ -60,7 +60,7 @@ function show(i) {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     set('rv-kind', item.kind); set('rv-name', item.name); set('rv-amount', item.amount);
     set('rv-description', item.description); set('rv-note', item.note); set('rv-count', `${i + 1} of ${N}`);
-    const a = document.getElementById('rv-link'); if (a) a.href = '/ingredients.html#' + SLUGS[i];
+    const a = document.getElementById('rv-link'); if (a) a.href = '/ingredients#' + SLUGS[i];
     detail?.classList.remove('changing');
   };
   if (first || mode === 'static') apply(); else { detail?.classList.add('changing'); setTimeout(apply, 180); }
