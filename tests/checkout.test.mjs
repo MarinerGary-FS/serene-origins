@@ -36,7 +36,7 @@ test('the price comes from the server, whatever the browser sends', async () => 
   assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '5499');
   assert.equal(sent.get('line_items[0][quantity]'), '2');
   assert.equal(sent.get('ui_mode'), 'embedded_page');
-  assert.equal(sent.get('return_url'), 'https://site.test/product.html?order={CHECKOUT_SESSION_ID}');
+  assert.equal(sent.get('return_url'), 'https://site.test/jar?order={CHECKOUT_SESSION_ID}');
 });
 
 test('bad quantities never reach Stripe', async () => {

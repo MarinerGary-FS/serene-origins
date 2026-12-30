@@ -1,7 +1,7 @@
 # SO-01 card checkout on the site
 
 Customers can pay by card on the jar page without leaving it. Stripe's embedded payment form opens inside
-`product.html`; card details go to Stripe and never touch this site. It is separate from the LaunchPass membership
+the jar page (`/jar`, served from `product.html`); card details go to Stripe and never touch this site. It is separate from the LaunchPass membership
 on `community.html`, and sits beside the eBay button (item 227682035057).
 
 The card button is hidden until Stripe keys are added in Vercel, so deploying this code changes nothing on its own.

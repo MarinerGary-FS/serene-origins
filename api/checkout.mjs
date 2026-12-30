@@ -36,7 +36,7 @@ export function sessionParams(quantity, origin, tax) {
     ui_mode: 'embedded_page',
     // Stay on the page unless the customer's bank or wallet needs a redirect.
     redirect_on_completion: 'if_required',
-    return_url: `${origin}/product.html?order={CHECKOUT_SESSION_ID}`,
+    return_url: `${origin}/jar?order={CHECKOUT_SESSION_ID}`,
     'line_items[0][quantity]': String(quantity),
     'line_items[0][price_data][currency]': 'usd',
     'line_items[0][price_data][unit_amount]': String(PRICE_CENTS),
