@@ -32,7 +32,7 @@ test('the price comes from the server, whatever the browser sends', async () => 
   const response = await post({ quantity: 2, price: 1, unit_amount: 1 });
   assert.deepEqual(await response.json(), { clientSecret: 'cs_secret' });
   const sent = calls[0].options.body;
-  assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '4999');
+  assert.equal(sent.get('line_items[0][price_data][unit_amount]'), '5499');
   assert.equal(sent.get('line_items[0][quantity]'), '2');
   assert.equal(sent.get('ui_mode'), 'embedded_page');
   assert.equal(sent.get('return_url'), 'https://site.test/product.html?order={CHECKOUT_SESSION_ID}');

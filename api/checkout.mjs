@@ -6,7 +6,7 @@
 // POST /api/checkout {quantity}      -> starts a payment
 
 // Amounts live here, never in the browser, so a customer cannot change them.
-export const PRICE_CENTS = 4999;
+export const PRICE_CENTS = 5499;
 export const SHIPPING_CENTS = 1433; // Flat, per order. Placeholder matching the eBay listing.
 export const MAX_QUANTITY = 10;
 const SHIP_TO = ['US'];
