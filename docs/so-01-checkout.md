@@ -6,7 +6,8 @@
   functions (`vercel.json`). The Next.js app in the repo is not what production serves.
 - Membership checkout is LaunchPass (embed on `community.html`), which then connects members to Discord.
   It is a subscription product and is not touched by anything below.
-- The product page (`product.html`) has a preview-only order dialog. It takes no payment and says
+- The product page (`product.html`) sends buyers to the eBay listing (item 227682035057) in a new tab. Its
+  preview-only order dialog is still in the markup but nothing opens it. It takes no payment and says
   ordering is not open.
 - No Stripe, Shopify or other product checkout code, keys or webhooks exist in the repo.
 
@@ -29,7 +30,7 @@ product preview, never on `community.html`.
 ## Steps for Leo (test mode only)
 
 1. In the Stripe Dashboard, switch on **Test mode**.
-2. Product catalogue → add **Serene Origins Botanical + Nutrient Blend**, one-off price **$49.99 USD**, with shipping charged on top through the shipping rate below.
+2. Product catalogue → add **Serene Origins Botanical + Nutrient Blend**, one-off price **$54.99 USD**, with shipping charged on top through the shipping rate below.
 3. Payment Links → New → that product. Set quantity adjustable (1–6), shipping address collection, a test shipping rate,
    and automatic tax if Stripe Tax is set up.
 4. After payment → **Don't show confirmation page → redirect** to
