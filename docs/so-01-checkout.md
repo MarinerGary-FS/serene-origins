@@ -6,7 +6,8 @@
   functions (`vercel.json`). The Next.js app in the repo is not what production serves.
 - Membership checkout is LaunchPass (embed on `community.html`), which then connects members to Discord.
   It is a subscription product and is not touched by anything below.
-- The product page (`product.html`) has a preview-only order dialog. It takes no payment and says
+- The product page (`product.html`) sends buyers to the eBay listing (item 227682035057) in a new tab. Its
+  preview-only order dialog is still in the markup but nothing opens it. It takes no payment and says
   ordering is not open.
 - No Stripe, Shopify or other product checkout code, keys or webhooks exist in the repo.
 
