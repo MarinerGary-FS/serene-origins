@@ -4,7 +4,17 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public/ingredient-preview",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/product.html", "destination": "/jar", "permanent": true },
+    { "source": "/product", "destination": "/jar", "permanent": true },
+    { "source": "/ingredients.html", "destination": "/ingredients", "permanent": true },
+    { "source": "/community.html", "destination": "/community", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/jar", "destination": "/product.html" },
+    { "source": "/ingredients", "destination": "/ingredients.html" },
+    { "source": "/community", "destination": "/community.html" },
     {
       "source": "/preview/product-experience",
       "destination": "/preview/product-experience/index.html"
