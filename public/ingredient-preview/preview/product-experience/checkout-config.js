@@ -4,5 +4,5 @@
 // fulfilment are approved. Setup steps: docs/so-01-checkout.md
 export const checkout = {
   paymentLink: '',
-  price: '$49.99', // plus shipping
+  price: '$54.99', // plus shipping
 };
