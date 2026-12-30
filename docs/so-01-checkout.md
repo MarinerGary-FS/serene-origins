@@ -38,7 +38,7 @@ Never put keys in the repository, a chat or an email. Redeploy the preview, then
 ## 3. Go live
 
 1. Finish Stripe's account activation (identity and bank details).
-2. Confirm `SHIPPING_CENTS` in `api/checkout.mjs`. It is $14.33 flat per order to match the eBay listing, whatever the quantity.
+2. Check the price and shipping in `api/checkout.mjs`. Shipping is $14.33 flat per order, whatever the quantity (Leo, 30 Dec 2026).
 3. In Stripe, turn on customer emails for successful payments, and your own notification for each payment.
 4. Decide on sales tax. After setting up Stripe Tax with your origin address and registrations, add `STRIPE_TAX` = `on`.
    Until then no tax is charged.
