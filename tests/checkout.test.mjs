@@ -1,7 +1,8 @@
 // Run with: node --test tests/
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { afterEach, test } from 'node:test';
-import { GET, POST, settings } from '../api/checkout.mjs';
+import { GET, POST, PRICE_CENTS, settings } from '../api/checkout.mjs';
 
 const TEST = { STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_PUBLISHABLE_KEY: 'pk_test_x', VERCEL_ENV: 'preview' };
 const LIVE = { STRIPE_SECRET_KEY: 'sk_live_x', STRIPE_PUBLISHABLE_KEY: 'pk_live_x', VERCEL_ENV: 'production', STRIPE_LIVE_ORDERS: 'on' };
@@ -64,4 +65,12 @@ test('order lookup returns only the status and rejects odd ids', async () => {
   assert.deepEqual(await (await look('cs_test_abc')).json(), { status: 'complete' });
   assert.equal((await look('../customers')).status, 400);
   assert.equal(calls.length, 1);
+});
+
+test('the price shown on the pages is the price charged', () => {
+  for (const page of ['index.html', 'product.html']) {
+    const html = readFileSync(new URL(`../public/ingredient-preview/${page}`, import.meta.url), 'utf8');
+    const prices = html.match(/\$\d+\.\d{2}/g);
+    assert.deepEqual([...new Set(prices)], [`$${(PRICE_CENTS / 100).toFixed(2)}`], page);
+  }
 });
