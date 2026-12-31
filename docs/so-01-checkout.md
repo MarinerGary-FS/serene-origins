@@ -1,52 +1,49 @@
-# SO-01 physical product checkout (test mode)
+# SO-01 card checkout on the site
 
-## What exists today (audit, Dec 2026)
+Customers can pay by card on the jar page without leaving it. Stripe's embedded payment form opens inside
+the jar page (`/jar`, served from `product.html`); card details go to Stripe and never touch this site. It is separate from the LaunchPass membership
+on `community.html`, and sits beside the eBay button (item 227682035057).
 
-- The live site is static: Vercel serves `public/ingredient-preview` with no build step and no server
-  functions (`vercel.json`). The Next.js app in the repo is not what production serves.
-- Membership checkout is LaunchPass (embed on `community.html`), which then connects members to Discord.
-  It is a subscription product and is not touched by anything below.
-- The product page (`product.html`) sends buyers to the eBay listing (item 227682035057) in a new tab. Its
-  preview-only order dialog is still in the markup but nothing opens it. It takes no payment and says
-  ordering is not open.
-- No Stripe, Shopify or other product checkout code, keys or webhooks exist in the repo.
+The card button is hidden until Stripe keys are added in Vercel, so deploying this code changes nothing on its own.
 
-## Recommendation: Stripe Payment Links
-
-It needs no server and no new code beyond a link, which suits the static site. Stripe's hosted page covers
-everything Leo listed:
-
-| Need | Payment Link setting |
+| File | Job |
 | --- | --- |
-| Shipping information | *Collect customers' addresses → Shipping address*, limited to the countries you ship to |
-| Shipping charge | Add one or more *shipping rates* (flat rate is simplest) |
-| Taxes | *Collect tax automatically* (Stripe Tax). Needs your origin address and registrations in Stripe Tax first |
-| Order confirmation | Stripe receipt email (Settings → Customer emails → successful payments) plus the confirmation page below |
-| Fulfilment | Each paid order appears in Stripe with the shipping address. Turn on email notifications for successful payments. A webhook or fulfilment app can come later |
+| `api/checkout.mjs` | Vercel function. Holds the price, shipping charge and countries, and starts the payment |
+| `public/ingredient-preview/checkout.js`, `checkout.css` | The button and the payment panel on the jar page |
+| `tests/checkout.test.mjs` | Run with `node --test tests/*.test.mjs` |
 
-It stays separate from the membership: different Stripe product, different link, and the button only appears in the
-product preview, never on `community.html`.
+An earlier plan used Stripe Payment Links, which send the customer to a Stripe page. The noindexed homepage preview at
+`/preview/product-experience` still has that test link slot (`checkout-config.js`); it is unused.
 
-## Steps for Leo (test mode only)
+## 1. Create the account
 
-1. In the Stripe Dashboard, switch on **Test mode**.
-2. Product catalogue → add **Serene Origins Botanical + Nutrient Blend**, one-off price **$54.99 USD**, with shipping charged on top through the shipping rate below.
-3. Payment Links → New → that product. Set quantity adjustable (1–6), shipping address collection, a test shipping rate,
-   and automatic tax if Stripe Tax is set up.
-4. After payment → **Don't show confirmation page → redirect** to
-   `https://<preview-domain>/preview/product-experience/order-confirmed.html`.
-5. Copy the link (it starts with `https://buy.stripe.com/test_`) into
-   `public/ingredient-preview/preview/product-experience/checkout-config.js` → `paymentLink`, or send it to Claude.
+Sign up at <https://dashboard.stripe.com/register>. Describe the business as what it is: a botanical and nutrient dietary
+supplement sold online. Stripe [prohibits](https://stripe.com/legal/restricted-businesses) "nutraceuticals that are not
+safe or make harmful claims", so keep the site's copy free of treatment claims. Choose a discreet statement
+descriptor, because it appears on customers' card statements.
 
-The preview code refuses any link that is not a test link, so a live link cannot be switched on by accident.
-Pay with test card `4242 4242 4242 4242`, any future date, any CVC.
+## 2. Try it with test keys
 
-## Before going live (needs approval)
+In Stripe, open the sandbox or test mode, then Developers > API keys. In Vercel, open the `serene-origins`
+project > Settings > Environment Variables and add these for **Preview** only:
 
-Final price, shipping rates and regions, Stripe Tax registrations, who fulfils orders and how fast, refund and
-returns policy, and the regulatory review of the product copy.
+| Name | Value |
+| --- | --- |
+| `STRIPE_PUBLISHABLE_KEY` | `pk_test_…` |
+| `STRIPE_SECRET_KEY` | `sk_test_…`, marked Sensitive |
 
-Stripe references: [Payment Links](https://docs.stripe.com/payment-links),
-[customise checkout](https://docs.stripe.com/payment-links/customize),
-[tax on Payment Links](https://docs.stripe.com/tax/payment-links),
-[collect addresses](https://docs.stripe.com/payments/collect-addresses).
+Never put keys in the repository, a chat or an email. Redeploy the preview, then pay with card
+`4242 4242 4242 4242`, any future date and any CVC. The real site ignores test keys.
+
+## 3. Go live
+
+1. Finish Stripe's account activation (identity and bank details).
+2. Check the price and shipping in `api/checkout.mjs`. Shipping is $14.33 flat per order, whatever the quantity (Leo, 30 Dec 2026).
+3. In Stripe, turn on customer emails for successful payments, and your own notification for each payment.
+4. Decide on sales tax. After setting up Stripe Tax with your origin address and registrations, add `STRIPE_TAX` = `on`.
+   Until then no tax is charged.
+5. In Vercel, add the live `pk_live_…` and `sk_live_…` keys for **Production** only, plus `STRIPE_LIVE_ORDERS` = `on`,
+   and redeploy. Removing `STRIPE_LIVE_ORDERS` and redeploying closes card ordering again.
+
+Each paid order appears in Stripe under Payments with the delivery address. Shipping it is manual, and stock is not
+shared with eBay, so keep the eBay quantity in step with card orders.
