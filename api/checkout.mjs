@@ -76,7 +76,6 @@ export async function GET(request) {
       open: true,
       test: config.mode === 'test',
       publishableKey: config.publishable,
-      shippingCents: SHIPPING_CENTS,
     });
   }
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return json({ error: 'Unknown order.' }, 400);

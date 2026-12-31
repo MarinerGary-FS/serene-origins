@@ -10,7 +10,6 @@ const note = document.getElementById('checkout-note');
 const mount = document.getElementById('checkout-form');
 const retry = document.getElementById('checkout-retry');
 const back = document.getElementById('checkout-back');
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 let config;
 let form = null; // The mounted Stripe form
@@ -112,7 +111,7 @@ function addBuyButton() {
   buyButton.textContent = 'Buy now with card';
   const terms = document.createElement('p');
   terms.className = 'purchase-note';
-  terms.textContent = `Pay by card on this page. ${usd.format(config.shippingCents / 100)} shipping per order, US addresses only.${testNote()}`;
+  terms.textContent = `Pay by card on this page. You’ll see shipping and the total before you pay. US addresses only.${testNote()}`;
   // Quantity belongs beside the button that uses it.
   const quantity = document.querySelector('.quantity-control');
   if (quantity) quantity.hidden = false;
@@ -124,7 +123,7 @@ function addBuyButton() {
   const ebayDelivery = document.getElementById('delivery-terms');
   if (ebayDelivery) {
     const cardDelivery = document.createElement('p');
-    cardDelivery.textContent = `You can also pay by card on this page. Card orders ship within the United States for ${usd.format(config.shippingCents / 100)} per order.`;
+    cardDelivery.textContent = 'You can also pay by card on this page. Card orders ship within the United States, and checkout shows shipping before you pay.';
     ebayDelivery.after(cardDelivery);
   }
   buyButton.addEventListener('click', () => {
